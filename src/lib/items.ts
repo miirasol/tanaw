@@ -136,11 +136,6 @@ export const flagName: Record<Flag, string> = {
 	revise: "Revise",
 	discard: "Discard",
 };
-export const flagColor: Record<Flag, string> = {
-	keep: "#0b8a0b",
-	revise: "#e69a00",
-	discard: "#d03b3b",
-};
 export const count = (flag: Flag) =>
 	items.filter((item) => item.flag === flag).length;
 export const firstProblem =

@@ -10,7 +10,6 @@
 /* Hallmark · dropped onClick={() => setSelected(i.no)} · the tiles became table rows, wired through onSelect in item-ledger.tsx */
 /* Hallmark · reworded "(harder ← → easier)" to "Harder" and "Easier" at the ends of the axis · 63 names the arrows */
 
-/* Scoped tokens, not :root, so the older style samples (/a, /b, /c) keep their own look. */
 [data-theme="almanac"] {
 	color-scheme: light;
 	--color-paper: oklch(84% 0.012 245);
