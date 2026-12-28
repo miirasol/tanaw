@@ -59,12 +59,20 @@ export type Item = {
 };
 
 // Provisional cut-offs. The real ones are still to be taken from our sources.
+export const limits = {
+	discard: 0.1, // discrimination below this
+	keep: 0.3, // discrimination needed to keep
+	hard: 0.3, // share correct below this is very hard
+	easy: 0.85, // share correct above this is very easy
+	idle: 5, // percent of students a wrong choice should attract
+};
+
 export function judge(
 	difficulty: number,
 	discrimination: number,
 	wrongPicks: number[],
 ) {
-	if (discrimination < 0.1) {
+	if (discrimination < limits.discard) {
 		return {
 			flag: "discard" as Flag,
 			reasons: [
@@ -75,12 +83,13 @@ export function judge(
 		};
 	}
 	const reasons: string[] = [];
-	if (discrimination < 0.3) reasons.push("Low discrimination (below 0.30).");
-	if (difficulty < 0.3)
+	if (discrimination < limits.keep)
+		reasons.push("Low discrimination (below 0.30).");
+	if (difficulty < limits.hard)
 		reasons.push("Very hard: under 30% answered correctly.");
-	if (difficulty > 0.85)
+	if (difficulty > limits.easy)
 		reasons.push("Very easy: over 85% answered correctly.");
-	const idle = wrongPicks.filter((share) => share < 5).length;
+	const idle = wrongPicks.filter((share) => share < limits.idle).length;
 	if (idle)
 		reasons.push(
 			`${idle} wrong ${idle > 1 ? "choices were" : "choice was"} picked by under 5%.`,
@@ -113,6 +122,13 @@ export const items: Item[] = rows.map(
 		};
 	},
 );
+
+/** Which of an item's statistics miss the keep range. */
+export const outside = (item: Item) => ({
+	difficulty: item.difficulty < limits.hard || item.difficulty > limits.easy,
+	discrimination: item.discrimination < limits.keep,
+	choices: item.choices.some((c) => !c.correct && c.share < limits.idle),
+});
 
 export const flags: Flag[] = ["keep", "revise", "discard"];
 export const flagName: Record<Flag, string> = {

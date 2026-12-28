@@ -28,7 +28,7 @@ const roles = [
 	},
 ] as const;
 
-/** The navy sidebar and page area shared by every screen. */
+/** The sidebar and page area shared by every screen. */
 export function Shell({
 	active,
 	children,
@@ -39,12 +39,12 @@ export function Shell({
 	const role =
 		roles.find((r) => r.links.some(([href]) => href === active)) ?? roles[0];
 	return (
-		<div className="min-h-screen bg-white text-[#191615] lg:grid lg:grid-cols-[15rem_1fr]">
-			<aside className="flex flex-col gap-8 bg-[#0c1f40] p-6 text-white lg:sticky lg:top-0 lg:h-screen">
-				<span className="text-2xl font-bold">Tanaw</span>
-				<nav className="flex flex-wrap gap-1 text-sm lg:flex-col">
+		<div className="almanac" data-theme="almanac">
+			<aside className="al-side">
+				<span className="al-brand">Tanaw</span>
+				<nav className="al-nav">
 					{role.soon.map((name) => (
-						<span key={name} className="px-3 py-2 opacity-50">
+						<span key={name} className="al-link">
 							{name}
 						</span>
 					))}
@@ -53,35 +53,33 @@ export function Shell({
 							key={href}
 							href={href}
 							aria-current={href === active ? "page" : undefined}
-							className="rounded-lg px-3 py-2 hover:bg-white/10 aria-[current=page]:bg-white aria-[current=page]:font-semibold aria-[current=page]:text-[#0c1f40]"
+							className="al-link"
 						>
 							{name}
 						</Link>
 					))}
 				</nav>
-				<nav aria-label="View as" className="text-sm lg:mt-auto">
-					<p className="mb-1 px-3 text-xs opacity-75">View as</p>
+				<nav aria-label="View as" className="al-nav">
+					<p>View as</p>
 					{roles.map((r) => (
 						<Link
 							key={r.name}
 							href={r.links[0][0]}
 							aria-current={r === role ? "true" : undefined}
-							className="inline-block rounded-lg px-3 py-1.5 hover:bg-white/10 aria-[current=true]:bg-white/15 aria-[current=true]:font-semibold lg:block"
+							className="al-link"
 						>
 							{r.name}
 						</Link>
 					))}
 				</nav>
-				<p className="px-3 text-xs opacity-75">
+				<p className="al-foot">
 					{exam.program}
 					<br />
 					Sample data only
 				</p>
 			</aside>
 
-			<main className="mx-auto w-full max-w-6xl min-w-0 p-5 lg:p-8">
-				{children}
-			</main>
+			<main className="al-main">{children}</main>
 		</div>
 	);
 }

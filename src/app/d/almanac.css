@@ -1,0 +1,1262 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Almanac (deal 1/3, seed tool-accountancy-teachers-check-0581·5bac7111·2026-12-28·r0) · redesign: full
+ * nav: kept, the shell's sidebar restyled · signature: records printed as tables, failing figures in bold · states: full, filtered, selected, empty, disabled, editing
+ * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: R, verdict colours stay on the verdicts and map points; magenta only means the selected question */
+
+/* Hallmark · finish-review: in-thread · 5 findings · 5 resolved · gap: none */
+/* Hallmark · waive 39b · the subject buttons are 57px because each holds a code, a count and a bar on two lines · they are chart rows you can press */
+/* Hallmark · dismissed F4 · one filled button recipe, .al-btn; the subject and queue buttons only take the pale selected-row tint */
+/* Hallmark · dismissed F6 · .al-first and .al-timer figures get tabular-nums from .al-num */
+/* Hallmark · dropped onClick={() => setSelected(i.no)} · the tiles became table rows, wired through onSelect in item-ledger.tsx */
+/* Hallmark · reworded "(harder ← → easier)" to "Harder" and "Easier" at the ends of the axis · 63 names the arrows */
+
+/* Scoped tokens, not :root, so the older style samples (/a, /b, /c) keep their own look. */
+[data-theme="almanac"] {
+	color-scheme: light;
+	--color-paper: oklch(84% 0.012 245);
+	--color-paper-2: oklch(81% 0.012 245);
+	--color-paper-3: oklch(77% 0.012 245);
+	--color-sheet: oklch(93.5% 0.008 245);
+	--color-sheet-2: oklch(89% 0.01 245);
+	--color-field: oklch(97.5% 0.005 245);
+	--color-ink: oklch(16% 0.02 245);
+	--color-ink-2: oklch(24% 0.018 245);
+	--color-muted: oklch(38% 0.016 245);
+	--color-dim: oklch(52% 0.014 245);
+	--color-rule: oklch(73% 0.013 240);
+	--color-rule-2: oklch(32% 0.018 240);
+	--color-accent: oklch(45% 0.18 350);
+	--color-accent-2: oklch(37% 0.16 350);
+	--color-accent-ink: oklch(97% 0.006 245);
+	--color-row: oklch(88.5% 0.022 350);
+	--color-keep: oklch(43% 0.11 150);
+	--color-revise: oklch(45% 0.1 65);
+	--color-discard: oklch(47% 0.17 28);
+	--color-focus: oklch(46% 0.19 350);
+	--font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+	--font-body: var(--font-newsreader), ui-serif, Georgia, serif;
+	--font-figure: var(--font-plex), ui-monospace, monospace;
+	--text-xs: 0.8125rem;
+	--text-sm: 0.875rem;
+	--text-md: 1rem;
+	--text-lg: 1.2rem;
+	--text-xl: 1.44rem;
+	--text-2xl: 1.728rem;
+	--space-3xs: 2px;
+	--space-2xs: 4px;
+	--space-xs: 8px;
+	--space-sm: 12px;
+	--space-md: 16px;
+	--space-lg: 24px;
+	--space-xl: 40px;
+	--radius: 2px;
+	--rule-hair: 1px;
+	--rule-bar: 2px;
+	--dur-micro: 120ms;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body {
+	overflow-x: clip;
+}
+
+.almanac {
+	min-height: 100svh;
+	background: var(--color-paper);
+	color: var(--color-ink-2);
+	font-family: var(--font-body);
+	font-size: var(--text-md);
+	line-height: 1.5;
+	font-synthesis: none;
+	-webkit-font-smoothing: antialiased;
+	scrollbar-color: var(--color-muted) transparent;
+}
+.almanac ::selection {
+	background: var(--color-accent);
+	color: var(--color-accent-ink);
+}
+.almanac :focus-visible {
+	outline: 2px solid var(--color-focus);
+	outline-offset: 2px;
+}
+.almanac :is(h1, h2, h3) {
+	min-width: 0;
+	color: var(--color-ink);
+	font-family: var(--font-display);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	overflow-wrap: break-word;
+	text-wrap: balance;
+}
+.almanac h1 {
+	font-size: var(--text-2xl);
+}
+.almanac h2 {
+	font-size: var(--text-lg);
+}
+.almanac h3 {
+	font-size: var(--text-md);
+}
+/* No paragraph ends on a lone word. */
+.almanac p {
+	text-wrap: pretty;
+}
+.al-num {
+	font-family: var(--font-figure);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Shell */
+.al-side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-md);
+	padding: var(--space-md);
+	border-bottom: var(--rule-bar) solid var(--color-ink);
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+}
+.al-brand {
+	color: var(--color-ink);
+	font-size: var(--text-xl);
+	font-weight: 600;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+.al-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3xs);
+	margin-inline: calc(-1 * var(--space-xs));
+}
+.al-nav p,
+.al-foot {
+	color: var(--color-muted);
+	font-family: var(--font-body);
+	font-size: var(--text-sm);
+}
+.al-nav p {
+	width: 100%;
+	padding-inline: var(--space-xs);
+}
+.al-link {
+	display: flex;
+	align-items: center;
+	min-height: 36px;
+	padding-inline: var(--space-xs);
+	border-radius: var(--radius);
+	font-weight: 500;
+	white-space: nowrap;
+}
+.al-link:is(a):hover {
+	background: var(--color-paper-2);
+}
+.al-link:is(a):active,
+.al-link[aria-current] {
+	background: var(--color-paper-3);
+	color: var(--color-ink);
+}
+.al-link:is(span) {
+	color: var(--color-muted);
+}
+.al-main {
+	width: 100%;
+	min-width: 0;
+	max-width: 84rem;
+	margin-inline: auto;
+	padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+/* Exam head */
+.al-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--space-md) var(--space-xl);
+	margin-bottom: var(--space-lg);
+}
+.al-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+	line-height: 1.3;
+}
+.al-facts dt {
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+.al-facts dd {
+	color: var(--color-ink);
+	font-weight: 500;
+}
+.al-facts .al-num {
+	font-size: var(--text-sm);
+	line-height: calc(1.3 * var(--text-md));
+}
+.al-cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-xl);
+	align-items: start;
+}
+
+/* The printed sheet */
+.al-sheet {
+	padding: var(--space-sm) var(--space-md) var(--space-md);
+	border-top: var(--rule-bar) solid var(--color-ink);
+	background: var(--color-sheet);
+}
+.al-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs);
+	margin-bottom: var(--space-xs);
+}
+.al-filter button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+	min-height: 36px;
+	padding-inline: var(--space-sm);
+	border: var(--rule-hair) solid transparent;
+	border-radius: var(--radius);
+	color: var(--color-ink);
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.al-filter button:hover {
+	border-color: var(--color-muted);
+}
+.al-filter button:active,
+.al-filter button[aria-pressed="true"] {
+	background: var(--color-ink);
+	color: var(--color-sheet);
+}
+.al-scroll {
+	max-height: 21rem;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+}
+.al-table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	line-height: 1.2;
+}
+.al-table :is(th, button) {
+	white-space: nowrap;
+}
+.al-table th {
+	padding: var(--space-xs) var(--space-2xs);
+	border-bottom: var(--rule-bar) solid var(--color-rule-2);
+	background: var(--color-sheet);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	text-align: left;
+	vertical-align: bottom;
+}
+.al-table td {
+	height: 32px;
+	padding-inline: var(--space-2xs);
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.al-table tbody tr {
+	position: relative;
+}
+.al-table tbody tr:has(button) {
+	cursor: pointer;
+}
+.al-table tbody tr:has(button):hover {
+	background: var(--color-paper-2);
+}
+.al-table :is(th, td).al-fig {
+	text-align: right;
+}
+.al-table td.al-fig {
+	color: var(--color-muted);
+	font-family: var(--font-figure);
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+}
+.al-table td.al-fig[data-out] {
+	color: var(--color-ink);
+	font-weight: 600;
+}
+.al-table .al-verdict {
+	padding-left: var(--space-lg);
+}
+/* Most of a class can share one standing: 35 bold red labels would shout. */
+.al-table[data-long] .al-flag {
+	font-weight: 400;
+}
+.al-table button {
+	min-height: 32px;
+	color: var(--color-ink);
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+}
+/* The button names the question; its hit area is the whole row. */
+.al-table button::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+.al-table button:focus-visible {
+	outline: none;
+}
+.al-table button:focus-visible::after {
+	outline: 2px solid var(--color-focus);
+	outline-offset: -2px;
+}
+.al-table tr[data-dim] :is(td, td.al-fig, button, .al-flag) {
+	color: var(--color-dim);
+	font-weight: 400;
+}
+.al-table tbody tr[data-on] {
+	background: var(--color-row);
+}
+.al-table tr[data-on] :is(td, td.al-fig, button) {
+	color: var(--color-accent);
+}
+.al-table tbody tr[data-on] .al-flag {
+	color: var(--flag);
+}
+.al-note {
+	margin-top: var(--space-sm);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	line-height: 1.4;
+	text-wrap: pretty;
+}
+
+/* Verdicts: a colour each, plus a shape and weight for anyone who can't tell them apart. */
+[data-flag="keep"] {
+	--flag: var(--color-keep);
+}
+[data-flag="revise"] {
+	--flag: var(--color-revise);
+}
+[data-flag="discard"] {
+	--flag: var(--color-discard);
+}
+.al-filter button[aria-pressed="false"]:not(:active) svg {
+	color: var(--flag);
+}
+.al-flag {
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--space-xs);
+	color: var(--flag);
+	white-space: nowrap;
+}
+.al-flag[data-flag="discard"] {
+	font-weight: 600;
+}
+
+/* The selected question */
+.al-side-by {
+	display: grid;
+	gap: var(--space-lg);
+	min-width: 0;
+}
+.al-panel {
+	min-width: 0;
+	padding-top: var(--space-sm);
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+.al-detail-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2xs) var(--space-md);
+}
+.al-stem {
+	margin-top: var(--space-sm);
+	color: var(--color-ink);
+	font-size: var(--text-xl);
+	line-height: 1.3;
+	text-wrap: pretty;
+}
+.al-why {
+	margin-top: var(--space-xs);
+}
+.al-stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-md);
+	margin-top: var(--space-md);
+	padding-block: var(--space-xs);
+	border-block: var(--rule-hair) solid var(--color-muted);
+}
+.al-stats dt {
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+.al-stats dd {
+	color: var(--color-ink);
+	font-weight: 500;
+}
+.al-stats .al-num {
+	font-weight: 600;
+}
+.al-choices {
+	margin-top: var(--space-sm);
+}
+.al-choices li {
+	display: grid;
+	grid-template-columns: 1.25rem minmax(0, 1fr) 6rem 3rem;
+	gap: var(--space-xs);
+	align-items: start;
+	padding-block: var(--space-2xs);
+	line-height: 1.3;
+}
+.al-choices li[data-correct] {
+	color: var(--color-ink);
+	font-weight: 600;
+}
+.al-choices .al-num {
+	font-size: var(--text-sm);
+	text-align: right;
+}
+.al-bar {
+	height: 10px;
+	margin-top: var(--space-2xs);
+	border-left: var(--rule-hair) solid var(--color-rule-2);
+}
+.al-bar span {
+	display: block;
+	height: 100%;
+	background: var(--color-muted);
+}
+.al-choices li[data-correct] .al-bar span {
+	background: var(--color-ink);
+}
+.al-btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding-inline: var(--space-md);
+	border: var(--rule-hair) solid transparent;
+	border-radius: var(--radius);
+	background: var(--color-accent);
+	color: var(--color-accent-ink);
+	font-family: var(--font-display);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.al-btn:hover {
+	background: var(--color-accent-2);
+}
+.al-btn:active {
+	background: var(--color-ink);
+}
+
+/* Item map */
+.al-map figure {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr);
+	margin-top: var(--space-sm);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	line-height: 1.2;
+}
+.al-map figure > p {
+	grid-column: 2;
+}
+.al-axis-y {
+	margin-bottom: var(--space-2xs);
+}
+.al-plot {
+	position: relative;
+	grid-column: 2;
+	height: 19rem;
+	border-left: var(--rule-hair) solid var(--color-rule-2);
+	border-bottom: var(--rule-hair) solid var(--color-rule-2);
+}
+.al-zone,
+.al-tick-y,
+.al-tick-x,
+.al-zero,
+.al-point,
+.al-tip {
+	position: absolute;
+}
+.al-zone {
+	padding: var(--space-2xs) var(--space-xs);
+}
+.al-zone[data-flag="keep"] {
+	background: var(--color-sheet);
+}
+.al-zone[data-flag="discard"] {
+	display: flex;
+	align-items: end;
+	background: var(--color-paper-3);
+	color: var(--color-ink-2);
+}
+.al-zero {
+	inset-inline: 0;
+	border-top: var(--rule-hair) solid var(--color-muted);
+}
+.al-tick-y {
+	right: 100%;
+	padding-right: var(--space-2xs);
+	font-size: var(--text-xs);
+	transform: translateY(-50%);
+}
+.al-ticks {
+	position: relative;
+	grid-column: 2;
+	height: 1.5rem;
+}
+.al-tick-x {
+	top: var(--space-2xs);
+	font-size: var(--text-xs);
+	transform: translateX(-50%);
+}
+.al-tick-x:last-child {
+	transform: translateX(-100%);
+}
+.al-axis-x {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-xs);
+}
+.al-point {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	color: var(--flag);
+	cursor: pointer;
+	transform: translate(-50%, -50%);
+}
+.al-point[data-dim] {
+	color: var(--color-dim);
+	opacity: 0.45;
+}
+.al-point:hover {
+	z-index: 1;
+	color: var(--color-accent);
+}
+.al-point[aria-pressed="true"] {
+	z-index: 1;
+	color: var(--flag);
+	opacity: 1;
+	box-shadow: inset 0 0 0 2px var(--color-accent);
+}
+.al-tip {
+	z-index: 3;
+	padding: var(--space-2xs) var(--space-xs);
+	border-radius: var(--radius);
+	background: var(--color-ink);
+	color: var(--color-sheet);
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* Controls shared by the forms */
+.al-btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.al-btn-quiet {
+	border-color: var(--color-ink);
+	background: transparent;
+	color: var(--color-ink);
+}
+.al-btn-quiet:hover:enabled {
+	background: var(--color-paper-2);
+}
+.al-btn-quiet:active:enabled {
+	background: var(--color-paper-3);
+}
+.al-input {
+	width: 100%;
+	min-width: 0;
+	min-height: 40px;
+	padding: var(--space-xs) var(--space-sm);
+	border: var(--rule-hair) solid var(--color-muted);
+	border-radius: var(--radius);
+	background: var(--color-field);
+	color: var(--color-ink);
+	font-size: var(--text-md);
+	font-weight: 400;
+	line-height: 1.4;
+}
+.al-input::placeholder {
+	color: var(--color-muted);
+	opacity: 1;
+}
+.almanac :is(input[type="radio"], input[type="range"]) {
+	flex-shrink: 0;
+	accent-color: var(--color-accent);
+	cursor: pointer;
+}
+.almanac input[type="radio"] {
+	width: 18px;
+	height: 18px;
+}
+.al-text-link {
+	color: var(--color-ink);
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: var(--color-accent);
+	text-underline-offset: 0.15em;
+}
+.al-text-link:hover {
+	text-decoration-thickness: 2px;
+}
+.al-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--space-xs);
+	margin-top: var(--space-md);
+}
+.al-actions > p {
+	flex: 1 1 12rem;
+	margin-top: 0;
+}
+.al-actions[data-start] {
+	justify-content: flex-start;
+}
+.al-actions[data-split] {
+	justify-content: space-between;
+}
+.al-quiet {
+	color: var(--color-muted);
+}
+.al-callout {
+	margin-top: var(--space-md);
+	padding: var(--space-sm) var(--space-md);
+	background: var(--color-paper-2);
+	color: var(--color-ink);
+}
+
+/* On the pale sheet a paper step is too heavy, so wells and hovers use a lighter one. */
+.al-sheet {
+	--color-paper-2: var(--color-sheet-2);
+}
+
+/* Text above the columns */
+.al-rule {
+	max-width: 75ch;
+	margin-bottom: var(--space-lg);
+	text-wrap: pretty;
+}
+.al-strip {
+	margin-bottom: var(--space-lg);
+	padding-top: var(--space-sm);
+	border-top: var(--rule-bar) solid var(--color-ink);
+}
+.al-count {
+	margin-block: var(--space-sm) var(--space-2xs);
+}
+.al-panel h3 {
+	margin-block: var(--space-md) var(--space-2xs);
+}
+
+/* Scores with a bar and the minimum marked */
+.al-scores {
+	margin-top: var(--space-xs);
+}
+.al-scores li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--space-3xs) var(--space-md);
+	padding-block: var(--space-xs);
+	line-height: 1.3;
+}
+.al-score {
+	display: inline-flex;
+	align-self: start;
+	align-items: baseline;
+	gap: var(--space-2xs);
+	color: var(--color-ink);
+	white-space: nowrap;
+}
+.al-scores .al-num,
+.al-slider .al-num {
+	font-size: var(--text-sm);
+}
+:is(.al-score, .al-flag) svg {
+	align-self: center;
+}
+[data-flag="discard"] > .al-score,
+.al-score[data-flag="discard"] {
+	color: var(--flag);
+	font-weight: 600;
+}
+.al-meter {
+	position: relative;
+	display: block;
+	grid-column: 1 / -1;
+	height: 8px;
+	background: var(--color-paper-3);
+}
+.al-meter > span {
+	display: block;
+	height: 100%;
+	background: var(--color-muted);
+}
+[data-flag="discard"] > .al-meter > span {
+	background: var(--flag);
+}
+.al-meter > i,
+.al-key > i {
+	width: 2px;
+	height: 14px;
+	background: var(--color-ink);
+}
+.al-meter > i {
+	position: absolute;
+	top: -3px;
+}
+.al-key {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+}
+.al-warn {
+	grid-column: 1 / -1;
+	font-size: var(--text-sm);
+}
+.al-warn .al-flag {
+	font-weight: 400;
+}
+
+/* Dashboard: weak subjects */
+.al-subjects {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2xs) var(--space-md);
+	margin-top: var(--space-xs);
+	margin-inline: calc(-1 * var(--space-xs));
+}
+.al-subjects button {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--space-2xs);
+	align-items: baseline;
+	padding: var(--space-xs);
+	border-radius: var(--radius);
+	color: var(--color-ink);
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+}
+.al-subjects .al-num {
+	font-size: var(--text-xl);
+	line-height: 1.1;
+}
+.al-subjects button:hover {
+	background: var(--color-paper-2);
+}
+.al-subjects button:active,
+.al-subjects button[aria-pressed="true"] {
+	background: var(--color-row);
+	color: var(--color-accent);
+}
+.al-subjects button[aria-pressed="true"] .al-meter > span {
+	background: var(--color-accent);
+}
+.al-table .al-name {
+	color: var(--color-ink);
+	font-weight: 500;
+}
+
+/* Readiness */
+.al-first {
+	display: grid;
+	gap: var(--space-md) var(--space-xl);
+	margin-top: var(--space-sm);
+}
+.al-first > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: var(--space-3xs) var(--space-md);
+	align-items: baseline;
+}
+.al-first .al-num {
+	color: var(--color-ink);
+	font-size: var(--text-2xl);
+	line-height: 1;
+}
+.al-goal {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--space-2xs) var(--space-md);
+	margin-top: var(--space-sm);
+	padding-block: var(--space-xs);
+	border-block: var(--rule-hair) solid var(--color-muted);
+}
+.al-goal b {
+	margin-left: var(--space-xs);
+	color: var(--color-ink);
+	font-size: var(--text-2xl);
+	line-height: 1;
+}
+/* Room for the longest reason, so the sliders stay put while one is dragged. */
+.al-goal-why {
+	min-height: 3lh;
+	margin-top: var(--space-xs);
+}
+.al-slider {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 0 var(--space-md);
+	padding-block: var(--space-2xs);
+	line-height: 1.3;
+}
+.al-slider input {
+	grid-column: 1 / -1;
+	width: 100%;
+	height: 24px;
+}
+.al-slider .al-quiet {
+	margin-right: var(--space-2xs);
+	font-size: var(--text-sm);
+	font-weight: 400;
+}
+
+/* Question bank */
+.al-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-md);
+}
+.al-tools .al-filter {
+	margin-bottom: 0;
+}
+.al-tools .al-input {
+	width: 16rem;
+}
+.al-message {
+	min-height: 1lh;
+	margin-block: var(--space-2xs);
+	color: var(--color-keep);
+	font-weight: 500;
+}
+.al-bank {
+	border-top: var(--rule-bar) solid var(--color-rule-2);
+}
+.al-bank > li {
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.al-bank summary {
+	display: grid;
+	grid-template-columns: 2rem minmax(0, 1fr) 11.5rem 7.5rem;
+	gap: var(--space-2xs) var(--space-md);
+	align-items: baseline;
+	padding: var(--space-xs) var(--space-2xs);
+	line-height: 1.35;
+	list-style: none;
+	cursor: pointer;
+}
+.al-bank summary::-webkit-details-marker {
+	display: none;
+}
+.al-bank summary:hover,
+.al-bank details[open] > summary {
+	background: var(--color-paper-2);
+}
+.al-bank summary .al-num {
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	text-align: right;
+}
+.al-bank-stem {
+	color: var(--color-ink);
+}
+.al-bank-body {
+	padding: var(--space-xs) var(--space-2xs) var(--space-md)
+		calc(2rem + var(--space-md) + var(--space-2xs));
+}
+.al-empty {
+	padding: var(--space-md) var(--space-2xs);
+}
+.al-form {
+	padding: var(--space-md);
+}
+.al-bank .al-form {
+	background: var(--color-paper-2);
+}
+.al-form :is(label, legend) {
+	color: var(--color-ink);
+	font-weight: 500;
+}
+.al-form label .al-input {
+	margin-top: var(--space-2xs);
+}
+
+/* AI suggestions */
+.al-review,
+.al-pair {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-lg);
+	align-items: start;
+}
+.al-queue {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs);
+}
+.al-queue button {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+	min-height: 40px;
+	padding-inline: var(--space-xs);
+	border: var(--rule-hair) solid var(--color-rule);
+	color: var(--color-ink);
+	text-align: left;
+	cursor: pointer;
+}
+.al-queue button:hover {
+	background: var(--color-paper-2);
+}
+.al-queue button:active,
+.al-queue button[aria-pressed="true"] {
+	background: var(--color-row);
+	color: var(--color-accent);
+}
+.al-queue .al-num {
+	font-size: var(--text-sm);
+}
+.al-queue-topic {
+	display: none;
+}
+.al-status {
+	margin-left: auto;
+	font-size: var(--text-sm);
+}
+.al-choices[data-stacked] li {
+	grid-template-columns: 1.25rem minmax(0, 1fr) 3rem;
+}
+.al-choices[data-stacked] .al-bar {
+	grid-row: 2;
+	grid-column: 2;
+	margin-top: 0;
+}
+.al-options {
+	margin-top: var(--space-sm);
+}
+.al-options li {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-xs);
+	padding-block: var(--space-2xs);
+	line-height: 1.35;
+}
+.al-options li:has(.al-input) {
+	align-items: center;
+}
+
+/* Mock exam */
+.al-paper {
+	max-width: 44rem;
+	padding: var(--space-lg);
+}
+.al-list {
+	margin-top: var(--space-sm);
+}
+.al-list li {
+	padding-block: var(--space-xs);
+	border-top: var(--rule-hair) solid var(--color-rule);
+}
+.al-exam-head {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--space-xs) var(--space-md);
+	margin-bottom: var(--space-lg);
+	padding-block: var(--space-sm);
+	border-bottom: var(--rule-bar) solid var(--color-ink);
+	background: var(--color-paper);
+}
+.al-timer {
+	display: flex;
+	align-items: baseline;
+	gap: var(--space-sm);
+}
+.al-timer .al-num {
+	color: var(--color-ink);
+	font-size: var(--text-2xl);
+	font-weight: 600;
+	line-height: 1;
+}
+.al-timer[data-flag] :is(span, .al-num) {
+	color: var(--flag);
+}
+.al-exam {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-xl);
+	align-items: start;
+}
+.al-qno {
+	color: var(--color-ink);
+	font-family: var(--font-display);
+	font-size: var(--text-lg);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
+.al-answers {
+	margin-top: var(--space-md);
+	border-top: var(--rule-bar) solid var(--color-rule-2);
+}
+.al-answers label {
+	display: flex;
+	align-items: center;
+	gap: var(--space-sm);
+	min-height: 52px;
+	padding: var(--space-xs);
+	border-bottom: var(--rule-hair) solid var(--color-rule);
+	color: var(--color-ink);
+	cursor: pointer;
+}
+.al-answers label:hover {
+	background: var(--color-paper-2);
+}
+.al-answers label:has(:checked) {
+	background: var(--color-row);
+}
+.al-mark[aria-pressed="true"] {
+	border-color: var(--color-revise);
+	color: var(--color-revise);
+}
+.al-tiles {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: var(--space-2xs);
+	margin-top: var(--space-sm);
+}
+.al-tiles button {
+	position: relative;
+	height: 40px;
+	border: var(--rule-hair) solid var(--color-muted);
+	color: var(--color-ink);
+	font-family: var(--font-figure);
+	font-size: var(--text-sm);
+	cursor: pointer;
+}
+.al-tiles button:hover {
+	background: var(--color-paper-2);
+}
+.al-tiles button[data-done] {
+	background: var(--color-ink);
+	color: var(--color-sheet);
+}
+.al-tiles button[aria-current] {
+	box-shadow:
+		0 0 0 2px var(--color-paper),
+		0 0 0 4px var(--color-accent);
+}
+.al-tiles i,
+.al-legend i {
+	width: 10px;
+	height: 10px;
+	background: var(--color-revise);
+	outline: 2px solid var(--color-paper);
+}
+.al-tiles i {
+	position: absolute;
+	top: -3px;
+	right: -3px;
+}
+.al-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-md);
+	margin-top: var(--space-sm);
+	font-size: var(--text-sm);
+}
+.al-legend li {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2xs);
+}
+.al-legend span {
+	width: 12px;
+	height: 12px;
+	border: var(--rule-hair) solid var(--color-muted);
+}
+.al-legend span[data-done] {
+	background: var(--color-ink);
+}
+
+@media (max-width: 79.99rem) {
+	/* The table scrolls in its own box here, so its head stays in view. */
+	.al-table th {
+		position: sticky;
+		top: calc(-1 * var(--rule-hair));
+		z-index: 2;
+	}
+}
+@media (max-width: 40rem) {
+	.al-sheet {
+		margin-inline: calc(-1 * var(--space-md));
+	}
+	/* Cells carry their own padding, so the text lines up with the rest. */
+	.al-scroll {
+		margin-inline: calc(-1 * var(--space-2xs));
+	}
+	.al-actions > p {
+		flex-basis: 100%;
+	}
+	.al-table .al-flag {
+		gap: var(--space-2xs);
+	}
+	.al-table,
+	.al-table td.al-fig,
+	.al-table th {
+		font-size: var(--text-xs);
+	}
+	.al-table button {
+		font-size: var(--text-sm);
+	}
+	.al-table .al-verdict {
+		padding-left: var(--space-2xs);
+	}
+	.al-choices li {
+		grid-template-columns: 1.25rem minmax(0, 1fr) 3rem;
+	}
+	.al-choices .al-bar {
+		grid-row: 2;
+		grid-column: 2;
+	}
+	.al-tools .al-input {
+		width: 100%;
+	}
+	.al-bank summary {
+		grid-template-columns: 2rem minmax(0, 1fr) auto;
+	}
+	.al-bank-stem {
+		grid-row: 2;
+		grid-column: 2 / -1;
+	}
+	.al-bank .al-bank-body {
+		padding-left: var(--space-2xs);
+	}
+}
+@media (max-width: 22rem) {
+	/* The filter above names each sign; screen readers still get the word. */
+	.al-table .al-flag {
+		width: 12px;
+		overflow: hidden;
+	}
+	.al-table th.al-verdict {
+		font-size: 0;
+	}
+}
+@media (min-width: 64rem) {
+	.almanac {
+		display: grid;
+		grid-template-columns: 12.5rem minmax(0, 1fr);
+	}
+	.al-side {
+		position: sticky;
+		top: 0;
+		gap: var(--space-xl);
+		height: 100svh;
+		padding: var(--space-lg);
+		border-right: var(--rule-hair) solid var(--color-muted);
+		border-bottom: 0;
+	}
+	.al-nav {
+		flex-direction: column;
+	}
+	.al-nav[aria-label] {
+		margin-top: auto;
+	}
+	.al-main {
+		padding: var(--space-lg) var(--space-xl) var(--space-xl);
+	}
+}
+@media (min-width: 80rem) {
+	.al-cols {
+		grid-template-columns: minmax(35rem, 1.08fr) minmax(0, 1fr);
+	}
+	.al-scroll {
+		max-height: none;
+		overflow: visible;
+	}
+	/* Tall enough for the longest question, so the map stays put. */
+	.al-detail {
+		min-height: 34rem;
+	}
+}
+@media (min-width: 85rem) {
+	.al-detail {
+		min-height: 31rem;
+	}
+}
+@media (min-width: 40rem) {
+	.al-subjects {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+	.al-first,
+	.al-pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 64rem) {
+	.al-exam {
+		grid-template-columns: minmax(0, 1fr) 19rem;
+	}
+	.al-cols[data-even] {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 80rem) {
+	.al-cols[data-wide] {
+		grid-template-columns: minmax(41rem, 1.6fr) minmax(0, 1fr);
+	}
+	.al-stick {
+		position: sticky;
+		top: var(--space-lg);
+	}
+	/* The class record is long: its subject codes stay in view. */
+	.al-table[data-long] th {
+		position: sticky;
+		top: 0;
+		z-index: 2;
+	}
+	.al-review {
+		grid-template-columns: 15.5rem minmax(0, 1fr);
+		gap: var(--space-xl);
+	}
+	.al-queue {
+		flex-direction: column;
+		gap: 0;
+		border-top: var(--rule-bar) solid var(--color-ink);
+	}
+	.al-queue button {
+		border-width: 0 0 var(--rule-hair);
+	}
+	.al-queue-topic {
+		display: block;
+	}
+}

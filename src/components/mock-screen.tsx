@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Facts } from "@/components/parts";
 import { usable, useBank } from "@/lib/bank";
 import { exam } from "@/lib/items";
 import { useSaved } from "@/lib/saved";
@@ -14,12 +15,8 @@ type Question = {
 
 const minutes = 30;
 const title = `${exam.subject}: Mock Board 2`;
-const card =
-	"rounded-[20px] border border-[#e0e0e4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)]";
-const button =
-	"rounded-full border px-5 py-2 text-sm font-medium cursor-pointer transition-colors disabled:cursor-default disabled:opacity-40";
-const primary = `${button} border-[#0c1f40] bg-[#0c1f40] text-white hover:bg-[#1b3260]`;
-const secondary = `${button} border-[#cdcdcd] enabled:hover:bg-slate-50`;
+const primary = "al-btn";
+const secondary = "al-btn al-btn-quiet";
 
 const clock = (seconds: number) =>
 	`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
@@ -78,9 +75,9 @@ export function MockScreen() {
 		return (
 			<>
 				<Heading />
-				<section className={`${card} mt-6 max-w-2xl`}>
-					<h2 className="font-semibold">Before you start</h2>
-					<ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
+				<section className="al-sheet al-paper">
+					<h2>Before you start</h2>
+					<ul className="al-list">
 						<li>
 							{usable(bank).length} questions, {minutes} minutes.
 						</li>
@@ -115,21 +112,21 @@ export function MockScreen() {
 		return (
 			<>
 				<Heading />
-				<section className={`${card} mt-6 max-w-2xl`} role="status">
-					<h2 className="text-xl font-semibold">
+				<section className="al-sheet al-paper" role="status">
+					<h2>
 						{attempt.used === null
 							? "Time is up. Exam submitted."
 							: "Exam submitted"}
 					</h2>
-					<p className="mt-2 text-sm">
+					<p className="mt-2">
 						You answered {answered} of {questions.length} questions in{" "}
 						{clock(attempt.used ?? minutes * 60)}.
 					</p>
-					<p className="mt-1 text-sm text-[#6b7280]">
+					<p className="mt-1">
 						Your score and the answers will appear after your faculty release
 						them.
 					</p>
-					<Link href="/d/readiness" className={`${primary} mt-5 inline-block`}>
+					<Link href="/d/readiness" className={`${primary} mt-5`}>
 						Go to My readiness
 					</Link>
 				</section>
@@ -143,25 +140,16 @@ export function MockScreen() {
 
 	return (
 		<>
-			<div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#e0e0e4] bg-white py-3">
+			<div className="al-exam-head">
 				<div>
-					<h1 className="text-xl font-bold tracking-tight text-[#0c1f40]">
-						{title}
-					</h1>
-					<p className="text-sm text-[#6b7280]">
+					<h1>{title}</h1>
+					<p>
 						{answered} of {questions.length} answered
 					</p>
 				</div>
-				<div
-					className={`rounded-xl px-4 py-2 text-right ${low ? "bg-[#f8d2d2]" : "bg-[#e8edf6]"}`}
-				>
-					<span className="block text-xs">
-						{low ? "Less than 5 minutes" : "Time left"}
-					</span>
-					<span
-						role="timer"
-						className="text-2xl font-bold text-[#0c1f40] tabular-nums"
-					>
+				<div className="al-timer" data-flag={low ? "discard" : undefined}>
+					<span>{low ? "Less than 5 minutes" : "Time left"}</span>
+					<span role="timer" className="al-num">
 						{clock(left)}
 					</span>
 				</div>
@@ -170,23 +158,18 @@ export function MockScreen() {
 				</span>
 			</div>
 
-			<div className="mt-5 grid items-start gap-5 lg:grid-cols-[1fr_19rem]">
-				<section className={card}>
+			<div className="al-exam">
+				<section className="al-sheet">
 					<fieldset>
 						<legend className="w-full">
-							<span className="rounded-md bg-[#f4f4f5] px-2.5 py-1 text-xs text-[#6b7280]">
+							<span className="al-qno">
 								Question {q.no} of {questions.length}
 							</span>
-							<span className="mt-4 block text-lg leading-snug font-semibold">
-								{q.stem}
-							</span>
+							<span className="al-stem block">{q.stem}</span>
 						</legend>
-						<div className="mt-4 space-y-2">
+						<div className="al-answers">
 							{q.choices.map((c) => (
-								<label
-									key={c.letter}
-									className="flex cursor-pointer items-center gap-3 rounded-xl border border-[#e0e0e4] p-3 text-sm hover:bg-slate-50 has-checked:border-[#0c1f40] has-checked:bg-[#e8edf6]"
-								>
+								<label key={c.letter}>
 									<input
 										type="radio"
 										name={`q${q.no}`}
@@ -194,7 +177,6 @@ export function MockScreen() {
 										onChange={() =>
 											setAnswers({ ...answers, [q.no]: c.letter })
 										}
-										className="size-4 shrink-0 accent-[#0c1f40]"
 									/>
 									<span>
 										{c.letter}. {c.text}
@@ -204,7 +186,7 @@ export function MockScreen() {
 						</div>
 					</fieldset>
 
-					<div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+					<div className="al-actions" data-split>
 						<button
 							type="button"
 							aria-pressed={isMarked}
@@ -215,7 +197,7 @@ export function MockScreen() {
 										: [...marked, q.no],
 								)
 							}
-							className={`${secondary} aria-pressed:border-[#e69a00] aria-pressed:bg-[#ffe9b8]!`}
+							className={`${secondary} al-mark`}
 						>
 							{isMarked ? "Marked for review" : "Mark for review"}
 						</button>
@@ -230,7 +212,7 @@ export function MockScreen() {
 							</button>
 							<button
 								type="button"
-								className={primary}
+								className={confirming ? secondary : primary}
 								disabled={last}
 								onClick={() => setCurrent(current + 1)}
 							>
@@ -240,9 +222,9 @@ export function MockScreen() {
 					</div>
 				</section>
 
-				<section className={card}>
-					<h2 className="font-semibold">Questions</h2>
-					<div className="mt-3 grid grid-cols-6 gap-1.5">
+				<section className="al-panel">
+					<h2>Questions</h2>
+					<div className="al-tiles">
 						{questions.map((item, i) => {
 							const done = item.no in answers;
 							const flag = marked.includes(item.no);
@@ -253,30 +235,29 @@ export function MockScreen() {
 									aria-current={i === current ? "step" : undefined}
 									aria-label={`Question ${item.no}, ${done ? "answered" : "not answered"}${flag ? ", marked for review" : ""}`}
 									onClick={() => setCurrent(i)}
-									className={`${done ? "bg-[#0c1f40] text-white" : "border border-[#cdcdcd]"} relative h-10 cursor-pointer rounded-lg text-sm font-semibold tabular-nums aria-[current=step]:outline-3 aria-[current=step]:outline-offset-1 aria-[current=step]:outline-[#2563eb]`}
+									data-done={done || undefined}
 								>
 									{item.no}
-									{flag && <Corner />}
+									{flag && <i />}
 								</button>
 							);
 						})}
 					</div>
-					<ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#6b7280]">
-						<li className="flex items-center gap-1.5">
-							<span className="size-3 rounded-sm bg-[#0c1f40]" /> Answered
+					<ul className="al-legend">
+						<li>
+							<span data-done /> Answered
 						</li>
-						<li className="flex items-center gap-1.5">
-							<span className="size-3 rounded-sm border border-[#cdcdcd]" />{" "}
-							Blank
+						<li>
+							<span /> Blank
 						</li>
-						<li className="flex items-center gap-1.5">
-							<span className="size-2 rotate-45 bg-[#e69a00]" /> Marked
+						<li>
+							<i /> Marked
 						</li>
 					</ul>
 
 					{confirming ? (
-						<div role="alert" className="mt-4 rounded-xl bg-[#ffe9b8] p-3">
-							<p className="text-sm">
+						<div role="alert" className="al-callout">
+							<p>
 								<strong>Submit now?</strong>{" "}
 								{blank ? `${blank} still blank. ` : "All answered. "}
 								{marked.length > 0 && `${marked.length} marked for review. `}
@@ -292,7 +273,7 @@ export function MockScreen() {
 								</button>
 								<button
 									type="button"
-									className={`${secondary} bg-white`}
+									className={secondary}
 									onClick={() => setConfirming(false)}
 								>
 									Keep working
@@ -302,7 +283,7 @@ export function MockScreen() {
 					) : (
 						<button
 							type="button"
-							className={`${secondary} mt-4 w-full`}
+							className={`${secondary} mt-4 w-full justify-center`}
 							onClick={() => setConfirming(true)}
 						>
 							Submit exam
@@ -316,18 +297,9 @@ export function MockScreen() {
 
 function Heading() {
 	return (
-		<>
-			<h1 className="text-3xl font-bold tracking-tight text-[#0c1f40]">
-				{title}
-			</h1>
-			<p className="mt-1 text-sm text-[#6b7280]">{exam.program} · Mock exam</p>
-		</>
-	);
-}
-
-/** The diamond on a tile marked for review. */
-function Corner() {
-	return (
-		<span className="absolute -top-0.5 -right-0.5 size-2.5 rotate-45 bg-[#e69a00] ring-1 ring-white" />
+		<header className="al-head">
+			<h1>{title}</h1>
+			<Facts of={{ Program: exam.program, Type: "Mock exam" }} />
+		</header>
 	);
 }

@@ -1,20 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Choices, Mark } from "@/components/item-parts";
+import { ChoiceBars, Sign, Verdict } from "@/components/parts";
 import { sample, useBank } from "@/lib/bank";
 import { flagName, type Item, items } from "@/lib/items";
 import { useSaved } from "@/lib/saved";
 import { type Suggestion, suggestions } from "@/lib/suggestions";
 
-const card =
-	"rounded-[20px] border border-[#e0e0e4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)]";
-const button =
-	"rounded-full border px-5 py-2 text-sm font-medium cursor-pointer transition-colors";
-const primary = `${button} border-[#0c1f40] bg-[#0c1f40] text-white hover:bg-[#1b3260]`;
-const secondary = `${button} border-[#cdcdcd] hover:bg-slate-50`;
-const field =
-	"w-full rounded-lg border border-[#cdcdcd] px-3 py-2 text-sm outline-[#0c1f40]";
+const primary = "al-btn";
+const secondary = "al-btn al-btn-quiet";
 
 const queue = items.filter((item) => suggestions[item.no]);
 
@@ -86,43 +80,54 @@ export function SuggestionsScreen({ start }: { start?: number }) {
 
 	return (
 		<>
-			<h1 className="text-3xl font-bold tracking-tight text-[#0c1f40]">
-				AI suggestions
-			</h1>
-			<p className="mt-1 text-sm text-[#6b7280]">
-				{waiting} of {queue.length} waiting for your review. Nothing changes in
-				the question bank until you approve it.
-			</p>
+			<header className="al-head">
+				<div>
+					<h1>AI suggestions</h1>
+					<p className="mt-1">
+						{waiting} of {queue.length} waiting for your review. Nothing changes
+						in the question bank until you approve it.
+					</p>
+				</div>
+			</header>
 
-			<nav aria-label="Flagged questions" className="mt-6 flex flex-wrap gap-2">
-				{queue.map((i) => {
-					const { status } = drafts[i.no];
-					return (
-						<button
-							type="button"
-							key={i.no}
-							aria-pressed={i.no === selected}
-							aria-label={`Question ${i.no}, ${flagName[i.flag]}, ${statusName[status]}${edits[i.no] ? ", unsaved changes" : ""}`}
-							onClick={() => setSelected(i.no)}
-							className={`${secondary} flex items-center gap-2 tabular-nums aria-pressed:border-[#0c1f40] aria-pressed:bg-[#0c1f40] aria-pressed:text-white`}
-						>
-							<Mark flag={i.flag} /> Q{i.no}
-							{status === "approved" && <span aria-hidden="true">✓</span>}
-							{status === "rejected" && <span aria-hidden="true">✕</span>}
-							{edits[i.no] && <span className="text-xs italic">unsaved</span>}
-						</button>
-					);
-				})}
-			</nav>
+			<div className="al-review">
+				<nav aria-label="Flagged questions" className="al-queue">
+					{queue.map((i) => {
+						const { status } = drafts[i.no];
+						return (
+							<button
+								type="button"
+								key={i.no}
+								aria-pressed={i.no === selected}
+								aria-label={`Question ${i.no}, ${flagName[i.flag]}, ${statusName[status]}${edits[i.no] ? ", unsaved changes" : ""}`}
+								onClick={() => setSelected(i.no)}
+							>
+								<span className="al-flag" data-flag={i.flag}>
+									<Sign flag={i.flag} />
+								</span>
+								<span className="al-num">Q{i.no}</span>
+								<span className="al-queue-topic">{i.topic}</span>
+								{edits[i.no] ? (
+									<span className="al-status">Unsaved</span>
+								) : (
+									status !== "pending" && (
+										<span className="al-status">{statusName[status]}</span>
+									)
+								)}
+							</button>
+						);
+					})}
+				</nav>
 
-			<Review
-				key={item.no}
-				item={item}
-				draft={drafts[item.no]}
-				edit={edits[item.no] ?? null}
-				onEdit={(edit) => setEdits({ ...edits, [item.no]: edit })}
-				onChange={(draft) => change(item, draft)}
-			/>
+				<Review
+					key={item.no}
+					item={item}
+					draft={drafts[item.no]}
+					edit={edits[item.no] ?? null}
+					onEdit={(edit) => setEdits({ ...edits, [item.no]: edit })}
+					onChange={(draft) => change(item, draft)}
+				/>
+			</div>
 		</>
 	);
 }
@@ -144,35 +149,31 @@ function Review({
 	const choices = arrange(item, shown);
 	const empty = [shown.stem, ...shown.choices].some((t) => !t.trim());
 	return (
-		<>
-			<div className="mt-4 grid items-start gap-5 lg:grid-cols-2">
-				<section className={card}>
-					<div className="flex items-center justify-between">
-						<h2 className="font-semibold">Current question</h2>
-						<span className="flex items-center gap-1.5 text-sm">
-							<Mark flag={item.flag} /> {flagName[item.flag]}
-						</span>
+		<div className="min-w-0">
+			<div className="al-pair">
+				<section className="al-panel">
+					<div className="al-detail-head">
+						<h2>Current question</h2>
+						<Verdict flag={item.flag} />
 					</div>
-					<p className="mt-4 text-lg leading-snug font-semibold">{item.stem}</p>
-					<p className="mt-2 mb-5 text-sm text-[#6b7280]">
+					<p className="al-stem">{item.stem}</p>
+					<p className="al-why">
 						{item.reasons.join(" ")} Difficulty {item.difficulty.toFixed(2)},
 						discrimination {item.discrimination.toFixed(2)}.
 					</p>
-					<Choices item={item} accent="#0c1f40" />
+					<ChoiceBars item={item} stacked />
 					{item.discrimination < 0 && (
-						<p className="mt-5 rounded-xl bg-[#ffe9b8] p-3 text-sm">
+						<p className="al-callout">
 							<strong>Check the answer key.</strong> Weaker students got the
 							marked answer more often than stronger ones.
 						</p>
 					)}
 				</section>
 
-				<section className={`${card} border-[#0c1f40]`}>
-					<div className="flex items-center justify-between">
-						<h2 className="font-semibold">Suggested question</h2>
-						<span className="rounded-full bg-[#f4f4f5] px-3 py-1 text-xs">
-							Not yet tested
-						</span>
+				<section className="al-sheet">
+					<div className="al-detail-head">
+						<h2>Suggested question</h2>
+						<span className="al-quiet">Not yet tested</span>
 					</div>
 
 					{edit ? (
@@ -181,22 +182,16 @@ function Review({
 							rows={3}
 							value={edit.stem}
 							onChange={(e) => setEdit({ ...edit, stem: e.target.value })}
-							className={`${field} mt-4`}
+							className="al-input mt-3"
 						/>
 					) : (
-						<p className="mt-4 text-lg leading-snug font-semibold">
-							{draft.stem}
-						</p>
+						<p className="al-stem">{draft.stem}</p>
 					)}
 
-					{edit && (
-						<p className="mt-4 text-sm text-[#6b7280]">
-							Select the correct choice.
-						</p>
-					)}
-					<ul className="mt-4 space-y-2">
+					{edit && <p className="al-note">Select the correct choice.</p>}
+					<ul className="al-options">
 						{choices.map((c) => (
-							<li key={c.letter} className="flex items-center gap-2 text-sm">
+							<li key={c.letter}>
 								{edit && (
 									<input
 										type="radio"
@@ -204,10 +199,9 @@ function Review({
 										aria-label={`Choice ${c.letter} is correct`}
 										checked={c.correct}
 										onChange={() => setEdit({ ...edit, correct: c.index })}
-										className="size-4 shrink-0 accent-[#0c1f40]"
 									/>
 								)}
-								<span className="w-5">{c.letter}.</span>
+								<span>{c.letter}.</span>
 								{edit ? (
 									<input
 										aria-label={`Choice ${c.letter}`}
@@ -218,28 +212,26 @@ function Review({
 												choices: edit.choices.with(c.index, e.target.value),
 											})
 										}
-										className={field}
+										className="al-input"
 									/>
 								) : (
 									<span className={c.correct ? "font-semibold" : ""}>
 										{c.text}
+										{c.correct && " (correct)"}
 									</span>
-								)}
-								{!edit && c.correct && (
-									<span className="text-xs">(correct)</span>
 								)}
 							</li>
 						))}
 					</ul>
 
-					<p className="mt-5 rounded-xl bg-[#f4f4f5] p-3 text-sm">
+					<p className="al-callout">
 						<strong>What changed:</strong> {draft.changes}
 					</p>
 				</section>
 			</div>
 
-			<div className="mt-5 flex flex-wrap items-center justify-end gap-2">
-				<p aria-live="polite" className="mr-auto text-sm text-[#6b7280]">
+			<div className="al-actions">
+				<p aria-live="polite">
 					{draft.status === "approved" &&
 						"Approved. The question bank now has this new version, not yet tested."}
 					{draft.status === "rejected" &&
@@ -256,7 +248,7 @@ function Review({
 						</button>
 						<button
 							type="button"
-							className={`${primary} disabled:cursor-default disabled:opacity-40`}
+							className={primary}
 							disabled={empty}
 							onClick={() => {
 								onChange(edit);
@@ -300,6 +292,6 @@ function Review({
 					</button>
 				)}
 			</div>
-		</>
+		</div>
 	);
 }
