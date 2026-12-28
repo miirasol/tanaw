@@ -126,7 +126,7 @@ export function MockScreen() {
 						Your score and the answers will appear after your faculty release
 						them.
 					</p>
-					<Link href="/d/readiness" className={`${primary} mt-5`}>
+					<Link href="/readiness" className={`${primary} mt-5`}>
 						Go to My readiness
 					</Link>
 				</section>

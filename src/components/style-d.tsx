@@ -23,7 +23,7 @@ export function StyleD() {
 	const item = items[selected - 1];
 
 	return (
-		<Shell active="/d">
+		<Shell active="/">
 			<header className="al-head">
 				<h1>
 					{exam.subject}: {exam.name}
@@ -90,10 +90,7 @@ export function StyleD() {
 						</p>
 						<ChoiceBars item={item} />
 						{suggestions[item.no] && (
-							<Link
-								href={`/d/suggestions?q=${item.no}`}
-								className="al-btn mt-4"
-							>
+							<Link href={`/suggestions?q=${item.no}`} className="al-btn mt-4">
 								See suggested fix
 							</Link>
 						)}

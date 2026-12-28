@@ -3,7 +3,7 @@ import { Shell } from "@/components/shell";
 
 export default function Page() {
 	return (
-		<Shell active="/d/mock">
+		<Shell active="/mock">
 			<MockScreen />
 		</Shell>
 	);

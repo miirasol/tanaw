@@ -8,7 +8,7 @@ export default async function Page({
 }) {
 	const { q } = await searchParams;
 	return (
-		<Shell active="/d/suggestions">
+		<Shell active="/suggestions">
 			<SuggestionsScreen start={Number(q)} />
 		</Shell>
 	);

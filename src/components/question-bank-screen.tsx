@@ -206,7 +206,7 @@ function Row({
 						{q.retired ? "Restore" : "Retire"}
 					</button>
 					{q.flag && suggestions[q.no] && (
-						<Link href={`/d/suggestions?q=${q.no}`} className="al-text-link">
+						<Link href={`/suggestions?q=${q.no}`} className="al-text-link">
 							See suggested fix
 						</Link>
 					)}

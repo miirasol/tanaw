@@ -1,6 +1,6 @@
 import { type Flag, flagName, type Item } from "@/lib/items";
 
-// Pieces shared by every Tanaw screen. Styled in src/app/d/almanac.css.
+// Pieces shared by every Tanaw screen. Styled in src/app/(tanaw)/almanac.css.
 
 /** Hollow circle, half diamond, solid square: can be told apart without color. */
 export function Sign({ flag }: { flag: Flag }) {

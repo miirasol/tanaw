@@ -7,24 +7,24 @@ const roles = [
 		name: "Student",
 		soon: ["Practice"],
 		links: [
-			["/d/readiness", "My readiness"],
-			["/d/mock", "Mock exam"],
+			["/readiness", "My readiness"],
+			["/mock", "Mock exam"],
 		],
 	},
 	{
 		name: "Faculty",
 		soon: [],
 		links: [
-			["/d", "Item analysis"],
-			["/d/questions", "Question bank"],
-			["/d/suggestions", "AI suggestions"],
-			["/d/students", "My students"],
+			["/", "Item analysis"],
+			["/questions", "Question bank"],
+			["/suggestions", "AI suggestions"],
+			["/students", "My students"],
 		],
 	},
 	{
 		name: "Program chair",
 		soon: [],
-		links: [["/d/dashboard", "Dashboard"]],
+		links: [["/dashboard", "Dashboard"]],
 	},
 ] as const;
 
