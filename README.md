@@ -19,8 +19,6 @@ bun run dev
 
 Then open http://localhost:3000. Stop the app with Ctrl+C.
 
-The repo is private, so cloning needs a GitHub account that has been invited to it.
-
 ## Commands
 
 | Command | What it does |
